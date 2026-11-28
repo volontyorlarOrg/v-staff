@@ -11,19 +11,19 @@ This is not the volunteer application (`../v-app`), the marketing site
 
 ```bash
 npm ci
-npm run dev:local
+npm run dev
 ```
 
-http://localhost:3002 redirects to `/uz/login`. The local command loads the
-shared real-API configuration and keeps fixtures off. Use `npm run dev` with an
-ignored `.env.local` for a standalone setup or fixture work.
+http://localhost:3002 redirects to `/uz/login`. `npm run dev` loads the shared
+`../env/local` configuration and talks to the real local API; the Playwright
+suite alone uses the stub backend in `e2e/`.
 
 ## Commands
 
 | Command             | What it does                                    |
 | ------------------- | ----------------------------------------------- |
-| `npm run dev`       | Turbopack development server on port 3002       |
-| `npm run dev:local` | Server with the shared real-API local config    |
+| `npm run dev`       | Development server on port 3002, shared local API  |
+| `npm run dev:local` | Same as `npm run dev`                           |
 | `npm run build`     | Production build                                |
 | `npm run start`     | Serve an existing production build on port 3002 |
 | `npm run lint`      | ESLint                                          |
@@ -59,8 +59,6 @@ Everything is read from `v-backend` and parsed by a schema. Where the backend
 has not published an operation yet, the screen says which method and path it is
 waiting for rather than showing anything invented.
 
-## Where to read next
+## Working guide
 
-| You want                       | Go to                    |
-| ------------------------------ | ------------------------ |
-| How to work in this repository | [`AGENTS.md`](AGENTS.md) |
+The working guide for this repository (`AGENTS.md`) is kept in each developer's local checkout and is not part of the repository.
